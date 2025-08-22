@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam Shield - AI-Powered Content Authenticity Analyzer</title>
+    <link rel="stylesheet" href="app-style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🛡️</span>
+                    <span class="logo-text">Scam Shield</span>
+                </div>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-tab="analyzer">
+                        <span class="tab-icon">🔍</span>
+                        Analyzer
+                    </button>
+                    <button class="nav-tab" data-tab="training">
+                        <span class="tab-icon">🎯</span>
+                        Training
+                    </button>
+                    <button class="nav-tab" data-tab="history">
+                        <span class="tab-icon">📊</span>
+                        History
+                    </button>
+                </nav>
+                <div class="user-section">
+                    <button id="auth-btn" class="auth-button">Sign In</button>
+                    <div id="user-menu" class="user-menu hidden">
+                        <span class="user-name"></span>
+                        <button id="logout-btn" class="logout-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <!-- Analyzer Tab -->
+            <div id="analyzer-tab" class="tab-content active">
+                <div class="analyzer-container">
+                    <div class="analyzer-header">
+                        <h1>AI Content Authenticity Analyzer</h1>
+                        <p class="subtitle">Detect scams, deepfakes, and misinformation using advanced AI</p>
+                    </div>
+
+                    <!-- Input Selection -->
+                    <div class="input-selector">
+                        <button class="input-type-btn active" data-type="text">
+                            <span class="type-icon">📝</span>
+                            <span>Text</span>
+                        </button>
+                        <button class="input-type-btn" data-type="url">
+                            <span class="type-icon">🔗</span>
+                            <span>URL</span>
+                        </button>
+                        <button class="input-type-btn" data-type="image">
+                            <span class="type-icon">🖼️</span>
+                            <span>Image</span>
+                        </button>
+                        <button class="input-type-btn" data-type="combined">
+                            <span class="type-icon">🔄</span>
+                            <span>Combined</span>
+                        </button>
+                    </div>
+
+                    <!-- Input Areas -->
+                    <div class="input-container">
+                        <!-- Text Input -->
+                        <div id="text-input" class="input-area active">
+                            <textarea id="text-content" placeholder="Paste suspicious text, email, SMS, or article here..." rows="8"></textarea>
+                            <div class="input-actions">
+                                <button class="clear-btn" onclick="clearText()">Clear</button>
+                                <button class="example-btn" onclick="loadTextExample()">Load Example</button>
+                            </div>
+                        </div>
+
+                        <!-- URL Input -->
+                        <div id="url-input" class="input-area">
+                            <input type="url" id="url-content" placeholder="Enter URL to analyze...">
+                            <div class="input-actions">
+                                <button class="clear-btn" onclick="clearURL()">Clear</button>
+                                <button class="example-btn" onclick="loadURLExample()">Load Example</button>
+                            </div>
+                        </div>
+
+                        <!-- Image Input -->
+                        <div id="image-input" class="input-area">
+                            <div class="image-upload-area" id="image-drop-zone">
+                                <input type="file" id="image-file" accept="image/*" hidden>
+                                <div class="upload-prompt">
+                                    <span class="upload-icon">📤</span>
+                                    <p>Drop image here or click to upload</p>
+                                    <p class="upload-hint">Supports JPG, PNG, GIF (Max 10MB)</p>
+                                </div>
+                                <img id="image-preview" class="image-preview hidden" alt="Preview">
+                            </div>
+                            <div class="input-actions">
+                                <button class="clear-btn" onclick="clearImage()">Clear</button>
+                            </div>
+                        </div>
+
+                        <!-- Combined Input -->
+                        <div id="combined-input" class="input-area">
+                            <div class="combined-inputs">
+                                <div class="combined-section">
+                                    <label>Text Content (Optional)</label>
+                                    <textarea id="combined-text" placeholder="Paste text content..." rows="4"></textarea>
+                                </div>
+                                <div class="combined-section">
+                                    <label>URL (Optional)</label>
+                                    <input type="url" id="combined-url" placeholder="Enter URL...">
+                                </div>
+                                <div class="combined-section">
+                                    <label>Image (Optional)</label>
+                                    <div class="mini-upload" id="combined-image-zone">
+                                        <input type="file" id="combined-image-file" accept="image/*" hidden>
+                                        <span>Click to upload image</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="input-actions">
+                                <button class="clear-btn" onclick="clearCombined()">Clear All</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analyze Button -->
+                    <button id="analyze-btn" class="analyze-button">
+                        <span class="btn-icon">🔍</span>
+                        Analyze Content
+                    </button>
+
+                    <!-- Results Section -->
+                    <div id="results-section" class="results-container hidden">
+                        <div class="results-header">
+                            <h2>Analysis Results</h2>
+                            <button class="close-results" onclick="closeResults()">✕</button>
+                        </div>
+
+                        <!-- Score Display -->
+                        <div class="score-display">
+                            <div class="score-circle" id="score-circle">
+                                <svg viewBox="0 0 200 200">
+                                    <circle cx="100" cy="100" r="90" fill="none" stroke="#e0e0e0" stroke-width="20"/>
+                                    <circle id="score-progress" cx="100" cy="100" r="90" fill="none" stroke="#4CAF50" 
+                                            stroke-width="20" stroke-linecap="round" 
+                                            stroke-dasharray="565.48" stroke-dashoffset="565.48"
+                                            transform="rotate(-90 100 100)"/>
+                                </svg>
+                                Now that the requirements.txt file has been successfully created, I will install the dependencies.
+
+<execute_command>
+<command>cd scam-simulator/backend && source venv/bin/activate && pip install -r requirements.txt</command>
+</execute_command>

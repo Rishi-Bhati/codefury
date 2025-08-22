@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scam Awareness Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>🛡️ Scam Awareness Simulator</h1>
+            <p class="subtitle">Learn to identify and avoid common scams</p>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link active">Scam Simulator</a>
+                <a href="analyzer.html" class="nav-link">Content Analyzer</a>
+            </nav>
+        </header>
+
+        <!-- Persona Selection Screen -->
+        <div id="persona-selection" class="screen active">
+            <h2>Choose Your Persona</h2>
+            <p class="instruction">Select a persona to see scams that commonly target this demographic</p>
+            <div class="persona-cards">
+                <div class="persona-card" data-persona="senior_citizen">
+                    <div class="persona-icon">👴</div>
+                    <h3>Senior Citizen</h3>
+                    <p>Common scams targeting elderly individuals including tech support, Medicare, and family emergency scams</p>
+                    <button class="btn-select">Select Persona</button>
+                </div>
+                <div class="persona-card" data-persona="student">
+                    <div class="persona-icon">🎓</div>
+                    <h3>Student</h3>
+                    <p>Scams targeting young adults including fake scholarships, job scams, and rental frauds</p>
+                    <button class="btn-select">Select Persona</button>
+                </div>
+                <div class="persona-card" data-persona="mid_age_parents">
+                    <div class="persona-icon">👨‍👩‍👧</div>
+                    <h3>Mid-age Parents</h3>
+                    <p>Scams targeting working parents including investment frauds, fake charities, and identity theft</p>
+                    <button class="btn-select">Select Persona</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scenario Screen -->
+        <div id="scenario-screen" class="screen">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+                <span class="progress-text" id="progress-text">Scenario 1 of 3</span>
+            </div>
+            
+            <div class="scenario-header">
+                <h2 id="scenario-title">Scenario Title</h2>
+                <div class="scenario-type" id="scenario-type">
+                    <span class="type-icon">📧</span>
+                    <span class="type-text">Email</span>
+                </div>
+            </div>
+
+            <div class="scenario-description" id="scenario-description">
+                Scenario description will appear here...
+            </div>
+
+            <div class="scenario-content">
+                <div class="message-box" id="message-box">
+                    <div class="message-header">
+                        <span id="message-type-label">Message</span>
+                    </div>
+                    <div class="message-body" id="message-body">
+                        Message content will appear here...
+                    </div>
+                </div>
+
+                <div class="instruction-box">
+                    <h3>🎯 Your Task</h3>
+                    <p>Click on all the red flags you can identify in this message. Some elements might look suspicious but are actually safe - be careful!</p>
+                </div>
+
+                <div class="red-flags-container" id="red-flags-container">
+                    <!-- Red flags will be dynamically added here -->
+                </div>
+
+                <div class="action-buttons">
+                    <button id="submit-flags" class="btn-primary" disabled>Submit Answer</button>
+                    <div class="selected-count">
+                        <span id="selected-count">0</span> red flags selected
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Screen -->
+        <div id="feedback-screen" class="screen">
+            <div class="feedback-header">
+                <h2>Scenario Results</h2>
+                <div class="score-display">
+                    <span class="score-label">Points Earned:</span>
+                    <span class="score-value" id="feedback-score">0</span>
+                    <span class="score-max" id="feedback-max">/ 100</span>
+                </div>
+            </div>
+
+            <div class="feedback-content">
+                <div class="feedback-section correct-section" id="correct-section">
+                    <h3>✅ Correctly Identified</h3>
+                    <ul id="correct-flags"></ul>
+                </div>
+
+                <div class="feedback-section missed-section" id="missed-section">
+                    <h3>⚠️ Missed Red Flags</h3>
+                    <ul id="missed-flags"></ul>
+                </div>
+
+                <div class="feedback-section wrong-section" id="wrong-section">
+                    <h3>❌ Incorrectly Selected (These were safe)</h3>
+                    <ul id="wrong-flags"></ul>
+                </div>
+
+                <div class="education-box">
+                    <h3>📚 Learn More</h3>
+                    <p id="education-content"></p>
+                </div>
+
+                <button id="next-scenario" class="btn-primary">Next Scenario</button>
+            </div>
+        </div>
+
+        <!-- Final Score Screen -->
+        <div id="final-score-screen" class="screen">
+            <div class="final-score-container">
+                <h2>🏆 Final Results</h2>
+                
+                <div class="grade-circle" id="grade-circle">
+                    <span class="grade-letter" id="grade-letter">A</span>
+                    <span class="grade-percentage" id="grade-percentage">0%</span>
+                </div>
+
+                <div class="final-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Score:</span>
+                        <span class="stat-value" id="total-score">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Maximum Possible:</span>
+                        <span class="stat-value" id="max-possible">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Scenarios Completed:</span>
+                        <span class="stat-value" id="scenarios-completed">0</span>
+                    </div>
+                </div>
+
+                <div class="final-message" id="final-message">
+                    Your performance message will appear here
+                </div>
+
+                <div class="tips-box">
+                    <h3>🛡️ Stay Safe Online - Remember These Tips:</h3>
+                    <ul>
+                        <li>Never give personal information to unsolicited callers or emails</li>
+                        <li>Verify requests independently using official contact information</li>
+                        <li>Be suspicious of urgent deadlines and threats</li>
+                        <li>If it seems too good to be true, it probably is</li>
+                        <li>Trust your instincts - if something feels wrong, it probably is</li>
+                        <li>Report scams to authorities to help protect others</li>
+                    </ul>
+                </div>
+
+                <div class="final-actions">
+                    <button id="restart-btn" class="btn-primary">Try Another Persona</button>
+                    <button id="share-btn" class="btn-secondary">Share Your Score</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
